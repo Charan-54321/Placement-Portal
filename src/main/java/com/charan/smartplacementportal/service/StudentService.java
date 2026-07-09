@@ -23,4 +23,31 @@ public class StudentService {
     public List<Student> getAllStudents() {
         return studentRepository.findAll();
     }
+
+    // Get Student by ID
+    public Student getStudentById(Long id) {
+        return studentRepository.findById(id).orElse(null);
+    }
+
+    // Update Student
+    public Student updateStudent(Long id, Student student) {
+
+        Student existingStudent = studentRepository.findById(id).orElse(null);
+
+        if (existingStudent != null) {
+            existingStudent.setName(student.getName());
+            existingStudent.setEmail(student.getEmail());
+            existingStudent.setDepartment(student.getDepartment());
+            existingStudent.setCgpa(student.getCgpa());
+
+            return studentRepository.save(existingStudent);
+        }
+
+        return null;
+    }
+
+    // Delete Student
+    public void deleteStudent(Long id) {
+        studentRepository.deleteById(id);
+    }
 }
