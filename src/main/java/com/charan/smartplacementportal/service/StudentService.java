@@ -24,30 +24,40 @@ public class StudentService {
         return studentRepository.findAll();
     }
 
-    // Get Student by ID
-    public Student getStudentById(Long id) {
-        return studentRepository.findById(id).orElse(null);
-    }
-
     // Update Student
-    public Student updateStudent(Long id, Student student) {
+    public Student updateStudent(Long id, Student updatedStudent) {
+        Student student = studentRepository.findById(id).orElse(null);
 
-        Student existingStudent = studentRepository.findById(id).orElse(null);
+        if (student != null) {
+            student.setName(updatedStudent.getName());
+            student.setEmail(updatedStudent.getEmail());
+            student.setDepartment(updatedStudent.getDepartment());
+            student.setCgpa(updatedStudent.getCgpa());
 
-        if (existingStudent != null) {
-            existingStudent.setName(student.getName());
-            existingStudent.setEmail(student.getEmail());
-            existingStudent.setDepartment(student.getDepartment());
-            existingStudent.setCgpa(student.getCgpa());
-
-            return studentRepository.save(existingStudent);
+            return studentRepository.save(student);
         }
 
         return null;
     }
 
     // Delete Student
-    public void deleteStudent(Long id) {
+    public String deleteStudent(Long id) {
         studentRepository.deleteById(id);
+        return "Student deleted successfully!";
+    }
+
+    // Find Students by Department
+    public List<Student> getStudentsByDepartment(String department) {
+        return studentRepository.findByDepartment(department);
+    }
+
+    // Find Students by Name
+    public List<Student> getStudentsByName(String name) {
+        return studentRepository.findByName(name);
+    }
+
+    // Find Students by CGPA Greater Than
+    public List<Student> getStudentsByCgpa(double cgpa) {
+        return studentRepository.findByCgpaGreaterThan(cgpa);
     }
 }

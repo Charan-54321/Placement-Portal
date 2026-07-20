@@ -27,23 +27,34 @@ public class StudentController {
         return studentService.getAllStudents();
     }
 
-    // Get Student by ID
-    @GetMapping("/{id}")
-    public Student getStudentById(@PathVariable Long id) {
-        return studentService.getStudentById(id);
-    }
-
     // Update Student
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable Long id,
-                                 @RequestBody Student student) {
-        return studentService.updateStudent(id, student);
+                                 @RequestBody Student updatedStudent) {
+        return studentService.updateStudent(id, updatedStudent);
     }
 
     // Delete Student
     @DeleteMapping("/{id}")
     public String deleteStudent(@PathVariable Long id) {
-        studentService.deleteStudent(id);
-        return "Student deleted successfully!";
+        return studentService.deleteStudent(id);
+    }
+
+    // Get Students by Department
+    @GetMapping("/department/{department}")
+    public List<Student> getStudentsByDepartment(@PathVariable String department) {
+        return studentService.getStudentsByDepartment(department);
+    }
+
+    // Get Students by Name
+    @GetMapping("/name/{name}")
+    public List<Student> getStudentsByName(@PathVariable String name) {
+        return studentService.getStudentsByName(name);
+    }
+
+    // Get Students by CGPA Greater Than
+    @GetMapping("/cgpa/{cgpa}")
+    public List<Student> getStudentsByCgpa(@PathVariable double cgpa) {
+        return studentService.getStudentsByCgpa(cgpa);
     }
 }
