@@ -30,8 +30,8 @@ public class StudentController {
     // Update Student
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable Long id,
-                                 @RequestBody Student updatedStudent) {
-        return studentService.updateStudent(id, updatedStudent);
+                                 @RequestBody Student student) {
+        return studentService.updateStudent(id, student);
     }
 
     // Delete Student
@@ -40,21 +40,29 @@ public class StudentController {
         return studentService.deleteStudent(id);
     }
 
-    // Get Students by Department
+    // Search by Department
     @GetMapping("/department/{department}")
     public List<Student> getStudentsByDepartment(@PathVariable String department) {
         return studentService.getStudentsByDepartment(department);
     }
 
-    // Get Students by Name
+    // Search by Name
     @GetMapping("/name/{name}")
     public List<Student> getStudentsByName(@PathVariable String name) {
         return studentService.getStudentsByName(name);
     }
 
-    // Get Students by CGPA Greater Than
+    // Search by CGPA
     @GetMapping("/cgpa/{cgpa}")
     public List<Student> getStudentsByCgpa(@PathVariable double cgpa) {
         return studentService.getStudentsByCgpa(cgpa);
+    }
+
+    // Apply Student to Placement Drive
+    @PostMapping("/{studentId}/apply/{driveId}")
+    public Student applyForDrive(@PathVariable Long studentId,
+                                 @PathVariable Long driveId) {
+
+        return studentService.applyForDrive(studentId, driveId);
     }
 }
