@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import com.charan.smartplacementportal.entity.PlacementDrive;
 import com.charan.smartplacementportal.entity.Student;
+import com.charan.smartplacementportal.exception.PlacementDriveNotFoundException;
+import com.charan.smartplacementportal.exception.StudentNotFoundException;
 import com.charan.smartplacementportal.repository.PlacementDriveRepository;
 import com.charan.smartplacementportal.repository.StudentRepository;
 
@@ -29,26 +31,38 @@ public class StudentService {
         return studentRepository.findAll();
     }
 
+    // Get Student By ID
+    public Student getStudentById(Long id) {
+
+        return studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new StudentNotFoundException("Student with ID " + id + " not found"));
+    }
+
     // Update Student
     public Student updateStudent(Long id, Student updatedStudent) {
 
-        Student student = studentRepository.findById(id).orElse(null);
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new StudentNotFoundException("Student with ID " + id + " not found"));
 
-        if (student != null) {
-            student.setName(updatedStudent.getName());
-            student.setEmail(updatedStudent.getEmail());
-            student.setDepartment(updatedStudent.getDepartment());
-            student.setCgpa(updatedStudent.getCgpa());
+        student.setName(updatedStudent.getName());
+        student.setEmail(updatedStudent.getEmail());
+        student.setDepartment(updatedStudent.getDepartment());
+        student.setCgpa(updatedStudent.getCgpa());
 
-            return studentRepository.save(student);
-        }
-
-        return null;
+        return studentRepository.save(student);
     }
 
     // Delete Student
     public String deleteStudent(Long id) {
-        studentRepository.deleteById(id);
+
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new StudentNotFoundException("Student with ID " + id + " not found"));
+
+        studentRepository.delete(student);
+
         return "Student deleted successfully!";
     }
 
@@ -67,21 +81,21 @@ public class StudentService {
         return studentRepository.findByCgpaGreaterThan(cgpa);
     }
 
-    // Apply Student to Placement Drive
+    // Apply for Placement Drive
     public Student applyForDrive(Long studentId, Long driveId) {
 
-        Student student = studentRepository.findById(studentId).orElse(null);
+        Student student = studentRepository.findById(studentId)
+                .orElseThrow(() ->
+                        new StudentNotFoundException("Student with ID " + studentId + " not found"));
 
-        PlacementDrive drive = placementDriveRepository.findById(driveId).orElse(null);
+        PlacementDrive drive = placementDriveRepository.findById(driveId)
+                .orElseThrow(() ->
+                        new PlacementDriveNotFoundException("Placement Drive with ID " + driveId + " not found"));
 
-        if (student != null && drive != null) {
-
+        if (!student.getPlacementDrives().contains(drive)) {
             student.getPlacementDrives().add(drive);
-
-            return studentRepository.save(student);
         }
 
-        return null;
+        return studentRepository.save(student);
     }
-
 }

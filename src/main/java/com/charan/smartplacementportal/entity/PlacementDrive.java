@@ -3,7 +3,7 @@ package com.charan.smartplacementportal.entity;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,7 +30,7 @@ public class PlacementDrive {
 
     private String driveDate;
 
-    @JsonBackReference
+    @JsonIgnore
     @ManyToMany(mappedBy = "placementDrives")
     private List<Student> students = new ArrayList<>();
 

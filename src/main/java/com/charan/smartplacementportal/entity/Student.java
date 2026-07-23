@@ -3,8 +3,6 @@ package com.charan.smartplacementportal.entity;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -40,7 +38,6 @@ public class Student {
     @Max(value = 10, message = "CGPA cannot be greater than 10")
     private double cgpa;
 
-    @JsonManagedReference
     @ManyToMany
     @JoinTable(
             name = "student_drive",
